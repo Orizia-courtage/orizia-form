@@ -4,13 +4,14 @@ import ContactPopup from '@/components/ContactPopup';
 import Icon from '@/components/Icon';
 import CtaPresence from '@/components/CtaPresence';
 import CreditWarning from '@/components/CreditWarning';
+import GoogleMapEmbed from '@/components/GoogleMapEmbed';
 import { ROBOTS } from '@/lib/indexing.mjs';
 import { plainMetadata } from '@/lib/share.mjs';
 import { COMPANY, COMPANY_IDENTIFIERS, CREDIT_STATUS } from '@/lib/company.mjs';
 
 const PATH = '/courtier-marcq-en-baroeul';
 const URL = `${COMPANY.url}${PATH}`;
-const LOCAL_LINE = 'Basée à Marcq-en-Barœul, rendez-vous en visio ou au cabinet.';
+const LOCAL_LINE = 'Basée à Marcq-en-Barœul, rendez-vous en visio, au cabinet ou chez vous partout dans les Hauts-de-France.';
 
 export const metadata = {
   ...plainMetadata({
@@ -26,15 +27,15 @@ const VILLES = ['Marcq-en-Barœul', 'Lille', 'La Madeleine', 'Mouvaux', 'Wasqueh
 const FAQ = [
   {
     q: 'Où se trouve le cabinet Orizia Courtage ?',
-    r: `Le cabinet se trouve ${COMPANY.addressInline}. Je vous reçois sur rendez-vous, au cabinet ou en visioconférence, selon ce qui vous arrange.`,
+    r: `Le cabinet se trouve ${COMPANY.addressInline}. Je vous reçois sur rendez-vous au cabinet, je viens chez vous partout dans les Hauts-de-France, ou nous échangeons en visioconférence, selon ce qui vous arrange.`,
   },
   {
     q: 'Faut-il venir au cabinet pour monter son dossier ?',
-    r: 'Non. Vous pouvez venir au cabinet à Marcq-en-Barœul ou faire tout le parcours en visio et par téléphone. Les documents se transmettent en ligne, de façon sécurisée.',
+    r: 'Non. Vous pouvez venir au cabinet à Marcq-en-Barœul, me recevoir chez vous ou faire tout le parcours en visio et par téléphone. Les documents se transmettent en ligne, de façon sécurisée.',
   },
   {
     q: 'Intervenez-vous en dehors de Marcq-en-Barœul ?',
-    r: 'Oui. J’accompagne des clients dans toute la métropole lilloise (Lille, La Madeleine, Mouvaux, Wasquehal, Bondues, Croix, Roubaix, Tourcoing…) et, en visio, partout en France.',
+    r: 'Oui. Je me déplace partout dans les Hauts-de-France (métropole lilloise, Nord, Pas-de-Calais, Somme, Oise, Aisne) et j’accompagne en visio des clients partout en France.',
   },
   {
     q: 'Combien coûte un rendez-vous ?',
@@ -78,7 +79,11 @@ const schema = {
         addressRegion: COMPANY.address.region,
         addressCountry: COMPANY.address.country,
       },
-      areaServed: VILLES.map((name) => ({ '@type': 'City', name })),
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Hauts-de-France' },
+        ...VILLES.map((name) => ({ '@type': 'City', name })),
+      ],
+      hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Orizia Courtage, ${COMPANY.addressInline}`)}`,
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -149,12 +154,13 @@ export default function CourtierMarcqPage() {
           <div className="fin-section-inner">
             <div className="fin-section-head">
               <span className="fin-badge"><Icon name="handshake" /> Rendez-vous</span>
-              <h2>Au cabinet ou en visio,<br />comme vous préférez</h2>
-              <p>Vous choisissez la formule qui vous convient. Le suivi est le même dans les deux cas.</p>
+              <h2>Au cabinet, chez vous ou en visio,<br />comme vous préférez</h2>
+              <p>Vous choisissez la formule qui vous convient. Le suivi est le même dans tous les cas.</p>
             </div>
-            <div className="crowd-2col">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}>
               {[
                 { icon: 'building-2', titre: 'Au cabinet à Marcq-en-Barœul', desc: `Je vous reçois ${COMPANY.addressInline}, sur rendez-vous, pour faire le point sur votre projet de vive voix.` },
+                { icon: 'house', titre: 'Chez vous, dans les Hauts-de-France', desc: 'Je me déplace à votre domicile partout dans les Hauts-de-France : métropole lilloise, Nord, Pas-de-Calais, Somme, Oise et Aisne.' },
                 { icon: 'laptop', titre: 'En visio ou par téléphone', desc: 'Depuis chez vous ou votre bureau, sans vous déplacer. Le lien de visioconférence vous est envoyé par e-mail.' },
               ].map((item) => (
                 <div key={item.titre} className="crowd-schema-step" style={{ background: 'var(--orizia-light)', borderRadius: 12, padding: '18px 20px' }}>
@@ -169,8 +175,20 @@ export default function CourtierMarcqPage() {
           </div>
         </section>
 
-        {/* ── SERVICES ── */}
+        {/* ── CARTE ── */}
         <section className="crowd-section crowd-section--white">
+          <div className="fin-section-inner" style={{ maxWidth: 900 }}>
+            <div className="fin-section-head">
+              <span className="fin-badge"><Icon name="map-pin" /> Où me trouver</span>
+              <h2>Le cabinet à Marcq-en-Barœul</h2>
+              <p>{COMPANY.addressInline} · sur rendez-vous, du lundi au vendredi de 9h à 18h.</p>
+            </div>
+            <GoogleMapEmbed />
+          </div>
+        </section>
+
+        {/* ── SERVICES ── */}
+        <section className="crowd-section crowd-section--light">
           <div className="fin-section-inner">
             <div className="fin-section-head">
               <span className="fin-badge">Mes services</span>
@@ -194,7 +212,7 @@ export default function CourtierMarcqPage() {
         </section>
 
         {/* ── ANCRAGE LOCAL ── */}
-        <section className="crowd-section crowd-section--light">
+        <section className="crowd-section crowd-section--white">
           <div className="fin-section-inner">
             <div className="fin-section-head">
               <span className="fin-badge"><Icon name="map-pin" /> Ancrage local</span>
@@ -216,7 +234,7 @@ export default function CourtierMarcqPage() {
         </section>
 
         {/* ── FAQ ── */}
-        <section className="crowd-section crowd-section--white">
+        <section className="crowd-section crowd-section--light">
           <div className="fin-section-inner" style={{ maxWidth: 800 }}>
             <div className="fin-section-head">
               <span className="fin-badge">Questions fréquentes</span>

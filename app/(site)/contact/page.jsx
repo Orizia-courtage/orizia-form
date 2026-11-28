@@ -6,6 +6,8 @@ import DispoStatus from '@/components/DispoStatus';
 import ScrollButton from '@/components/ScrollButton';
 
 import Icon from '@/components/Icon';
+import GoogleMapEmbed from '@/components/GoogleMapEmbed';
+import { COMPANY } from '@/lib/company.mjs';
 export const metadata = {
   ...shareMetadata('contact'),
   alternates: { canonical: 'https://www.orizia-courtage.fr/contact' },
@@ -92,7 +94,7 @@ const FAQ_CONTACT = [
   },
   {
     q: 'Les rendez-vous se font-ils en présentiel ?',
-    r: 'Je vous reçois à Marcq-en-Barœul, ou à distance en visioconférence ou par téléphone. Vous pouvez donc être accompagné depuis chez vous, quel que soit votre lieu de résidence en France.',
+    r: 'Je vous reçois au cabinet à Marcq-en-Barœul, je me déplace chez vous partout dans les Hauts-de-France, ou nous échangeons en visioconférence ou par téléphone, où que vous soyez en France.',
   },
   {
     q: 'Quels documents préparer avant le rendez-vous ?',
@@ -265,7 +267,7 @@ export default function ContactPage() {
               <h2>Réservez votre créneau<br />en quelques secondes</h2>
               <p>
                 Choisissez directement dans mon agenda le jour et l'heure qui vous conviennent.
-                Basée à Marcq-en-Barœul, je vous reçois au cabinet ou en visio. Vous recevrez une confirmation par e-mail.
+                Basée à Marcq-en-Barœul, je vous reçois au cabinet, en visio ou chez vous dans les Hauts-de-France. Vous recevrez une confirmation par e-mail.
               </p>
             </div>
 
@@ -318,6 +320,18 @@ export default function ContactPage() {
               <a href="https://cal.com/cindy-urbansky" target="_blank" rel="noopener noreferrer">Ouvrir l'agenda dans un nouvel onglet</a>
               {' '}ou appelez le <a href="tel:+33777259706">07 77 25 97 06</a>.
             </p>
+          </div>
+        </section>
+
+        {/* -- CARTE -- */}
+        <section className="crowd-section crowd-section--white">
+          <div className="fin-section-inner" style={{ maxWidth: 900 }}>
+            <div className="fin-section-head">
+              <span className="fin-badge"><Icon name="map-pin" /> Le cabinet</span>
+              <h2>Où me trouver</h2>
+              <p>{COMPANY.addressInline}. Je me déplace aussi chez vous partout dans les Hauts-de-France.</p>
+            </div>
+            <GoogleMapEmbed />
           </div>
         </section>
 
