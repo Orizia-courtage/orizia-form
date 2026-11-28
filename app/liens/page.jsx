@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Icon from '@/components/Icon';
+import AddressLink from '@/components/AddressLink';
 import { COMPANY } from '@/lib/company.mjs';
 import { ARTICLE_TYPES, SILOS, articlePath, getPublishedArticles } from '@/lib/articles.mjs';
 import { CAL_TIME_ZONE, fetchCalSlots } from '@/lib/cal-slots.mjs';
@@ -72,7 +73,6 @@ export default async function LiensPage() {
     date: a.publishedAt || a.updatedAt,
     minutes: a.readMinutes,
   }));
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Orizia Courtage, ${COMPANY.addressInline}`)}`;
 
   return (
     <LiensTracker>
@@ -187,9 +187,9 @@ export default async function LiensPage() {
               <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} data-track={s.id}><Icon name={s.icon} /></a>
             ))}
           </div>
-          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="lk-address" data-track="adresse">
+          <AddressLink className="lk-address" data-track="adresse">
             <Icon name="map-pin" /> {COMPANY.addressInline}
-          </a>
+          </AddressLink>
           <p className="lk-legal">
             {COMPANY.legalName} — {COMPANY.legalForm.replace(/ à associé unique/, '')} au capital de {COMPANY.capital} · {COMPANY.rcs}
             {COMPANY.oriasNumber ? ` · ORIAS n° ${COMPANY.oriasNumber}` : ' · Immatriculation ORIAS en cours'}

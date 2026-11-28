@@ -6,7 +6,8 @@ import DispoStatus from '@/components/DispoStatus';
 import ScrollButton from '@/components/ScrollButton';
 
 import Icon from '@/components/Icon';
-import GoogleMapEmbed from '@/components/GoogleMapEmbed';
+import StaticMap from '@/components/StaticMap';
+import AddressLink from '@/components/AddressLink';
 import { COMPANY } from '@/lib/company.mjs';
 export const metadata = {
   ...shareMetadata('contact'),
@@ -329,9 +330,9 @@ export default function ContactPage() {
             <div className="fin-section-head">
               <span className="fin-badge"><Icon name="map-pin" /> Le cabinet</span>
               <h2>Où me trouver</h2>
-              <p>{COMPANY.addressInline}. Je me déplace aussi chez vous partout dans les Hauts-de-France.</p>
+              <p><AddressLink style={{ color: 'var(--oz-ink)', fontWeight: 700 }}>{COMPANY.addressInline}</AddressLink>. Je me déplace aussi chez vous partout dans les Hauts-de-France.</p>
             </div>
-            <GoogleMapEmbed />
+            <StaticMap height={380} />
           </div>
         </section>
 

@@ -11,6 +11,7 @@ import TemoignagesCarousel from '@/components/TemoignagesCarousel';
 import BrokerNetwork from '@/components/BrokerNetwork';
 import HomeSteps from '@/components/HomeSteps';
 import { COMPANY, COMPANY_IDENTIFIERS, ORGANIZATION_MEMBERSHIPS, STATUS_SHORT } from '@/lib/company.mjs';
+import { MAP_LINKS } from '@/lib/maps.mjs';
 import CtaPresence from '@/components/CtaPresence';
 import { authorSchema } from '@/lib/articles.mjs';
 
@@ -79,9 +80,10 @@ const oriziaSchema = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: '50.66575178239067',
-    longitude: '3.0792706233086244',
+    latitude: COMPANY.geo.latitude,
+    longitude: COMPANY.geo.longitude,
   },
+  hasMap: MAP_LINKS.google,
   areaServed: [
     { '@type': 'City', name: 'Marcq-en-Barœul' },
     { '@type': 'City', name: 'Lille' },

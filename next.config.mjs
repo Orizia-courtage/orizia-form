@@ -16,8 +16,6 @@ const TURNSTILE = 'https://challenges.cloudflare.com';
 // Agenda Cal.com : le script qui ouvre la fenêtre de rendez-vous (embed.js) et les pages affichées dedans.
 const CAL = 'https://cal.com https://app.cal.com';
 // Barre d'outils Vercel, présente seulement sur les aperçus.
-// Carte Google Maps (page Courtier à Marcq-en-Barœul et Contact), chargée au clic du visiteur.
-const GOOGLE_MAPS = 'https://www.google.com https://maps.google.com';
 const VERCEL_LIVE = process.env.VERCEL_ENV === 'preview' ? 'https://vercel.live' : '';
 const csp = [
   ["default-src", "'self'"],
@@ -28,7 +26,7 @@ const csp = [
   ["img-src", "'self'", 'data:', 'blob:', supabaseOrigin(), VERCEL_LIVE],
   ["font-src", "'self'", 'data:'],
   ["connect-src", "'self'", TURNSTILE, VERCEL_LIVE, isDev ? 'ws:' : ''],
-  ["frame-src", TURNSTILE, CAL, GOOGLE_MAPS, VERCEL_LIVE],
+  ["frame-src", TURNSTILE, CAL, VERCEL_LIVE],
   ["worker-src", "'self'", 'blob:'],
   ["object-src", "'none'"],
   ["base-uri", "'self'"],

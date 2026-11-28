@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Icon from '@/components/Icon';
+import AddressLink from '@/components/AddressLink';
 import RdvButton from '@/components/RdvButton';
 import { COMPANY, CREDIT_STATUS } from '@/lib/company.mjs';
 
@@ -40,9 +41,9 @@ export default function Footer() {
             />
             <p>Courtière en financement, assurance et patrimoine. Courtier en assurance immatriculé à l’ORIAS sous le n° 26013524 ; inscription COBSP en cours.</p>
             <address className="oz-footer-contact">
-              <a href="https://www.google.com/maps/search/?api=1&query=23+bd+Clemenceau+59700+Marcq-en-Baroeul" target="_blank" rel="noopener noreferrer">
+              <AddressLink ariaLabel="Itinéraire vers le cabinet : 23 boulevard Clemenceau, 59700 Marcq-en-Barœul">
                 <Icon name="map-pin" /> 23 bd Clemenceau, 59700 Marcq-en-Barœul
-              </a>
+              </AddressLink>
               <a href="mailto:cindy.urbansky@orizia-courtage.fr"><Icon name="mail" /> cindy.urbansky@orizia-courtage.fr</a>
               <span><Icon name="clock" /> Du lundi au vendredi, 9 h – 18 h</span>
             </address>
