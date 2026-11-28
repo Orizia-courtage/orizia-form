@@ -331,8 +331,8 @@ export default function QuiSuisJePage() {
                   un avantage concret pour mes clients de la région.
                 </p>
                 <p>
-                  Je vous reçois au cabinet à Marcq-en-Barœul ou en visio, ce qui me permet aussi
-                  d'accompagner des clients partout en France. La proximité géographique n'est pas
+                  Je vous reçois au cabinet à Marcq-en-Barœul, je me déplace chez vous partout dans les
+                  Hauts-de-France, et la visio me permet d'accompagner des clients partout en France. La proximité géographique n'est pas
                   une condition — l'engagement, lui, est toujours au rendez-vous.
                 </p>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
@@ -356,6 +356,7 @@ export default function QuiSuisJePage() {
                   { icon: 'house', titre: 'Marché immobilier local', desc: 'Connaissance fine des prix et des tendances de la métropole lilloise.' },
                   { icon: 'landmark', titre: 'Réseau bancaire régional', desc: 'Relations établies avec les agences locales pour des réponses plus rapides.' },
                   { icon: 'handshake', titre: 'Réseau de partenaires', desc: 'Notaires, agents immobiliers, experts-comptables — un écosystème de confiance.' },
+                  { icon: 'car', titre: 'Déplacement à domicile', desc: 'Je viens chez vous partout dans les Hauts-de-France.' },
                   { icon: 'laptop', titre: 'Accompagnement à distance', desc: 'Visioconférence disponible pour les clients hors région.' },
                 ].map(item => (
                   <div key={item.titre} style={{

@@ -175,7 +175,7 @@ const faqSchema = {
       name: 'Dans quelles zones géographiques intervenez-vous ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Basée à Marcq-en-Barœul, rendez-vous en visio ou au cabinet. J\'interviens dans toute la métropole lilloise et les Hauts-de-France, et en visio partout en France.',
+        text: 'Basée à Marcq-en-Barœul, rendez-vous en visio, au cabinet ou chez vous : je me déplace partout dans les Hauts-de-France, et j\'accompagne en visio des clients partout en France.',
       },
     },
     {

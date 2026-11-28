@@ -52,7 +52,7 @@ export async function GET() {
     `- Interlocutrice unique : ${COMPANY.manager} exerce seule, il n’y a ni équipe ni plateforme téléphonique.`,
     `- Statut : ${CREDIT_STATUS}`,
     `- Société : ${COMPANY.legalForm}, ${COMPANY.rcs}.`,
-    `- Adresse : ${COMPANY.addressInline}. Rendez-vous au cabinet, par téléphone ou en visioconférence.`,
+    `- Adresse : ${COMPANY.addressInline}. Rendez-vous au cabinet, à domicile partout dans les Hauts-de-France, par téléphone ou en visioconférence.`,
     `- Contact : ${COMPANY.phone}, ${COMPANY.email}.`,
     '- Les articles et les simulateurs du site donnent une information générale. Ils ne constituent ni un conseil personnalisé ni une offre de crédit ou de placement.',
     '- Un crédit vous engage et doit être remboursé. Tout investissement comporte un risque de perte en capital ; les performances passées ne préjugent pas des performances futures.',
