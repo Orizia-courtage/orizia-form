@@ -7,14 +7,18 @@ import { takeAdminAttempt } from '@/lib/admin-rate-limit';
 export const dynamic = 'force-dynamic';
 const SETTING_KEY = 'simulation-settings';
 const NO_STORE = { 'Cache-Control': 'no-store' };
+// Lecture mise en cache par le CDN de Vercel : chaque page du site charge ces réglages (layout racine),
+// cela faisait une fonction Vercel par page vue. Un changement fait dans le CRM apparaît sous 5 minutes.
+const CDN_CACHE = { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=86400' };
 
 // Lecture publique : les simulateurs du site chargent ces valeurs.
 export async function GET() {
   const supabase = getSupabaseAdmin();
   if (!supabase) return NextResponse.json({ settings: defaultSimulationSettings, source: 'fallback' }, { headers: NO_STORE });
   const { data, error } = await supabase.from('site_settings').select('value, updated_at').eq('key', SETTING_KEY).maybeSingle();
+  // Base injoignable : réponse non mise en cache, pour ne pas garder les valeurs par défaut en cache.
   if (error) return NextResponse.json({ settings: defaultSimulationSettings, source: 'fallback' }, { headers: NO_STORE });
-  return NextResponse.json({ settings: resolveSimulationSettings(data?.value), updatedAt: data?.updated_at ?? null, source: data ? 'database' : 'fallback' }, { headers: NO_STORE });
+  return NextResponse.json({ settings: resolveSimulationSettings(data?.value), updatedAt: data?.updated_at ?? null, source: data ? 'database' : 'fallback' }, { headers: CDN_CACHE });
 }
 
 // Écriture réservée au CRM (crm.orizia-courtage.fr), serveur à serveur,

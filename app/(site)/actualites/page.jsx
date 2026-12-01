@@ -9,7 +9,9 @@ import { ROBOTS } from '@/lib/indexing.mjs';
 import '@/app/(site)/article.css';
 
 // Liste mise en cache, rafraîchie à chaque publication depuis le CRM.
-export const revalidate = 600;
+// Rafraîchies à chaque publication depuis le CRM (revalidatePath dans /api/articles) : la régénération
+// périodique ne sert que de filet de sécurité.
+export const revalidate = 86400;
 export const metadata = {
   ...shareMetadata('actualites'),
   robots: ROBOTS,
