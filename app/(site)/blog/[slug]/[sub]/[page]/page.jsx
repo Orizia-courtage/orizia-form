@@ -1,7 +1,9 @@
 import { ListingRoute, listingParams, listingRouteMetadata } from '@/components/ListingRoutes';
 
 // Thème paginé : /blog/financer/credit-immobilier/2.
-export const revalidate = 600;
+// Rafraîchies à chaque publication depuis le CRM (revalidatePath dans /api/articles) : la régénération
+// périodique ne sert que de filet de sécurité.
+export const revalidate = 86400;
 export const generateStaticParams = () => listingParams('blog', 3);
 export const generateMetadata = async ({ params }) => listingRouteMetadata('blog', await params);
 export default async function Page({ params }) { return <ListingRoute type="blog" {...await params} />; }

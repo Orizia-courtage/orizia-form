@@ -7,7 +7,9 @@ import { buildArticleMetadata } from '@/lib/article-meta.mjs';
 const TYPE = 'actualite';
 
 // Pages mises en cache, rafraîchies à chaque publication depuis le CRM (et au plus tard toutes les 10 minutes).
-export const revalidate = 600;
+// Rafraîchies à chaque publication depuis le CRM (revalidatePath dans /api/articles) : la régénération
+// périodique ne sert que de filet de sécurité.
+export const revalidate = 86400;
 
 // Les adresses « financer », « assurer », « investir » et « toutes » sont des listes ; les autres, des articles.
 export async function generateStaticParams() {

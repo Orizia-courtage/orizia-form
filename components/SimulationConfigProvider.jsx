@@ -10,7 +10,7 @@ export function SimulationConfigProvider({ children }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/site-config', { cache: 'no-store' })
+    fetch('/api/site-config')
       .then((response) => response.ok ? response.json() : null)
       .then((data) => {
         // updatedAt : date réelle du dernier enregistrement des réglages (taux affichés), null si valeurs par défaut.
