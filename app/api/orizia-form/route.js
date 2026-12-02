@@ -35,7 +35,7 @@ export async function POST(request) {
     const config = webhookConfig('submit');
     const upstream = await forwardWebhook(config, data);
     const numeroDossier = upstream.data?.numero_dossier;
-    if (!upstream.ok || typeof numeroDossier !== 'string' || !/^DS\d{6,}$/.test(numeroDossier)) {
+    if (!upstream.ok || typeof numeroDossier !== 'string' || !/^[A-Z]{2}\d{6,}$/.test(numeroDossier)) {
       return NextResponse.json({ error: 'Envoi indisponible. Veuillez réessayer.' }, { status: 502 });
     }
     data.numero_dossier = numeroDossier;

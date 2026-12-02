@@ -66,7 +66,7 @@ async function allocateDossier(payload) {
   const counter = result?.value ?? result;
   const sequence = Number(counter?.sequence);
   if (!Number.isSafeInteger(sequence) || sequence < 1) throw new Error('Compteur RAC invalide.');
-  return { numero_dossier: `DS${String(sequence).padStart(6, '0')}`, client_id: client._id.toString() };
+  return { numero_dossier: `RC${String(sequence).padStart(6, '0')}`, client_id: client._id.toString() };
 }
 
 const server = http.createServer(async (request, response) => {
@@ -84,7 +84,7 @@ const server = http.createServer(async (request, response) => {
     const document = result?.value ?? result;
     const sequence = Number(document?.sequence);
     if (!Number.isSafeInteger(sequence) || sequence < 1) throw new Error('Compteur RAC invalide.');
-    return json(response, 200, { numero_dossier: `DS${String(sequence).padStart(6, '0')}` });
+    return json(response, 200, { numero_dossier: `RC${String(sequence).padStart(6, '0')}` });
   } catch (error) {
     console.error('RAC counter error', error instanceof Error ? error.message : 'unknown');
     return json(response, 503, { error: 'counter_unavailable' });
