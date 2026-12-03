@@ -49,7 +49,9 @@ export default function Footer() {
             </address>
             <div className="oz-footer-contact">
               <a href="https://espace.orizia-courtage.fr"><Icon name="user" /> Espace client</a>
-              <a href="https://play.google.com/store/apps/details?id=fr.oriziacourtage.espace" target="_blank" rel="noopener noreferrer"><Icon name="smartphone" /> Application sur Google Play</a>
+              <a href="https://play.google.com/store/apps/details?id=fr.oriziacourtage.espace" target="_blank" rel="noopener noreferrer">
+                <Image src="/images/badges/google-play-fr.png" alt="Disponible sur Google Play" width={165} height={64} sizes="165px" style={{ width: 165, height: 'auto' }} />
+              </a>
               <span><Icon name="smartphone" /> Bientôt disponible sur l’App Store</span>
             </div>
             <div className="oz-footer-social">
