@@ -47,6 +47,11 @@ export default function Footer() {
               <a href="mailto:cindy.urbansky@orizia-courtage.fr"><Icon name="mail" /> cindy.urbansky@orizia-courtage.fr</a>
               <span><Icon name="clock" /> Du lundi au vendredi, 9 h – 18 h</span>
             </address>
+            <div className="oz-footer-contact">
+              <a href="https://espace.orizia-courtage.fr"><Icon name="user" /> Espace client</a>
+              <a href="https://play.google.com/store/apps/details?id=fr.oriziacourtage.espace" target="_blank" rel="noopener noreferrer"><Icon name="smartphone" /> Application sur Google Play</a>
+              <span><Icon name="smartphone" /> Bientôt disponible sur l’App Store</span>
+            </div>
             <div className="oz-footer-social">
             <a href="https://www.linkedin.com/company/orizia-courtage" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
