@@ -93,7 +93,7 @@ test('Routes require validation before forwarding, strip anti-bot fields and iss
     if (url.includes('siteverify')) return { ok: true, json: async () => ({ success: accepted, action, hostname: 'www.orizia-courtage.fr' }) };
     return {
       ok: upstreamOk,
-      text: async () => url.includes('/form') && upstreamOk ? JSON.stringify({ numero_dossier: 'DS000001' }) : '',
+      text: async () => url.includes('/form') && upstreamOk ? JSON.stringify({ numero_dossier: 'RC000001' }) : '',
     };
   };
   try {
@@ -105,7 +105,7 @@ test('Routes require validation before forwarding, strip anti-bot fields and iss
     const result = await response.json();
     assert.equal(response.status, 200);
     assert.ok(result.rappelProof);
-    assert.equal(result.numero_dossier, 'DS000001');
+    assert.equal(result.numero_dossier, 'RC000001');
     assert.equal(JSON.parse(calls.at(-1).options.body).turnstileToken, undefined);
     accepted = false; // Cloudflare's timeout-or-duplicate result on a reused token.
     assert.equal((await form.POST(request({ ...payload, turnstileToken: 'used' }))).status, 403);
