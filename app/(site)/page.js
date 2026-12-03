@@ -64,6 +64,7 @@ const oriziaSchema = {
     },
   ],
   sameAs: [
+    MAP_LINKS.google,
     'https://www.linkedin.com/company/orizia-courtage',
     'https://www.facebook.com/orizia.courtage/',
     'https://www.instagram.com/orizia_courtage/',
