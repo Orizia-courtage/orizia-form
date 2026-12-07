@@ -136,6 +136,27 @@ export default async function LiensPage() {
           </a>
         </section>
 
+        {/* ── Application ── */}
+        <section className="lk-section" aria-labelledby="lk-app-title">
+          <div className="lk-app">
+            <div className="lk-app-head">
+              <Image src="/images/app-orizia.png" alt="" width={56} height={56} className="lk-app-icon" />
+              <div>
+                <h2 id="lk-app-title" className="lk-app-title">L’application Orizia</h2>
+                <p>Suivez votre dossier, déposez vos documents, signez et écrivez-moi depuis votre téléphone.</p>
+              </div>
+            </div>
+            <div className="lk-app-badges">
+              <a href="https://apps.apple.com/fr/app/orizia-mon-espace-client/id6837361793" target="_blank" rel="noopener noreferrer" data-track="app-store">
+                <Image src="/images/badges/app-store-fr.png" alt="Télécharger dans l’App Store" width={142} height={45} sizes="142px" style={{ width: 142, height: 'auto' }} />
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=fr.oriziacourtage.espace" target="_blank" rel="noopener noreferrer" data-track="google-play">
+                <Image src="/images/badges/google-play-fr.png" alt="Disponible sur Google Play" width={157} height={61} sizes="157px" style={{ width: 157, height: 'auto' }} />
+              </a>
+            </div>
+          </div>
+        </section>
+
         {/* ── Articles ── */}
         <section className="lk-section" aria-labelledby="lk-blog-title">
           <div className="lk-section-row">

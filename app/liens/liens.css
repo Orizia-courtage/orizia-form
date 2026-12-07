@@ -206,6 +206,15 @@ body:has(.lk) { background: #e9f1ec; }
 }
 .lk-reco-btn--ghost { color: var(--oz-ink) !important; background: transparent; }
 
+/* ── Application ── */
+.lk-app { display: grid; gap: 14px; padding: 18px; border-radius: var(--oz-radius-lg); background: var(--oz-ink); color: #fff; }
+.lk-app-head { display: flex; align-items: center; gap: 14px; }
+.lk-app-icon { flex: none; border-radius: 14px; }
+.lk .lk-app-title { margin: 0; color: #fff !important; font-family: var(--oz-font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.2 !important; }
+.lk-app p { margin: 4px 0 0; font-size: .85rem; line-height: 1.45; color: rgba(255, 255, 255, .72); }
+.lk-app-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.lk-app-badges a { display: block; line-height: 0; }
+
 /* ── Pied ── */
 .lk-foot { padding: 30px var(--lk-gutter) 28px; text-align: center; }
 .lk-socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }

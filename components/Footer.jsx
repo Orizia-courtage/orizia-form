@@ -52,7 +52,9 @@ export default function Footer() {
               <a href="https://play.google.com/store/apps/details?id=fr.oriziacourtage.espace" target="_blank" rel="noopener noreferrer">
                 <Image src="/images/badges/google-play-fr.png" alt="Disponible sur Google Play" width={165} height={64} sizes="165px" style={{ width: 165, height: 'auto' }} />
               </a>
-              <span><Icon name="smartphone" /> Bientôt disponible sur l’App Store</span>
+              <a href="https://apps.apple.com/fr/app/orizia-mon-espace-client/id6837361793" target="_blank" rel="noopener noreferrer">
+                <Image src="/images/badges/app-store-fr.png" alt="Télécharger dans l’App Store" width={149} height={47} sizes="149px" style={{ width: 149, height: 'auto' }} />
+              </a>
             </div>
             <div className="oz-footer-social">
             <a href="https://www.linkedin.com/company/orizia-courtage" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
