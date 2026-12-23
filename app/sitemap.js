@@ -1,9 +1,11 @@
-﻿import { SILOS, THEMES, articleUrl, getPublishedArticles, listingHref, listingPath } from '@/lib/articles.mjs';
+import { SILOS, THEMES, articleUrl, getPublishedArticles, listingHref, listingPath } from '@/lib/articles.mjs';
 
 const BASE_URL = 'https://www.orizia-courtage.fr';
 
-// Régénéré à chaque publication d'article (et au plus tard toutes les heures).
-export const revalidate = 3600;
+// Calculé à chaque demande, sans mise en cache : le plan du site mis en cache restait figé après la
+// publication d'un article (ni la régénération horaire ni celle demandée à la publication ne le rafraîchissaient).
+// Une seule lecture légère en base, et seuls les moteurs de recherche le consultent.
+export const dynamic = 'force-dynamic';
 
 // Pages fixes du site : [adresse, fréquence, priorité].
 // Pas de date de modification : une date « aujourd'hui » recalculée à chaque génération est fausse,
